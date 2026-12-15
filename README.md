@@ -29,13 +29,17 @@ avoid false positives.
 
 ## Project structure
 
-```
-security-scanner/
+```text
+security-scanner-agent-QA/
 ├── scanner.py            # Scanning logic: scan_file and scan_folder
 ├── main.py               # Command-line interface
 ├── insecure_example.py   # Sample file with fake credentials for testing
-└── README.md
-```
+├── test_scanner.py       # Automated tests for the QA Agent
+├── qa_agent/             # The QA Agent source code
+├── .qa/                  # QA Agent memory (baseline, history)
+├── .github/              # CI/CD workflow for GitHub Actions
+├── .vscode/              # Local VS Code tasks└── README.md
+
 
 ## How detection works (summary)
 
@@ -45,7 +49,7 @@ The search pattern is:
 r"(password|token|key|secret|adm)\s*=\s*[\"'].*[\"']"
 ```
 
-It matches lines in the format `suspicious_word = "value"` and ignores
+It matches lines in the format suspicious_word = "value" and ignores
 mentions of the word in other contexts (such as lists or comments), which
 greatly reduces false positives compared to a plain text search.
 
@@ -54,12 +58,12 @@ greatly reduces false positives compared to a plain text search.
 No dependencies to install — just Python 3.
 
 ```bash
-git clone https://github.com/FabianoSeara/security-scanner.git
-cd security-scanner
+git clone https://github.com/FabianoSeara/security-scanner-agent-QA.git
+cd security-scanner-agent-QA
 python main.py
 ```
 
-The program will ask for the path of the folder to scan (use `.` for the
+The program will ask for the path of the folder to scan (use . for the
 current folder).
 
 ## Sample output
@@ -73,6 +77,14 @@ Starting scan: .
 
 Scan complete.
 ```
+
+🤖 Automation
+This project is fully automated:
+
+Local Watch Mode: Run the VS Code task 
+QA Agent: Run Security Scanner Tests to execute the agent quickly during development.
+
+CI/CD Pipeline (GitHub Actions): Every push to the main branch triggers the workflow defined in .github/workflows/qa.yml. This ensures the code is always healthy and the QA Agent's history is continuously updated in the cloud.
 
 ## Next steps
 
