@@ -1,4 +1,4 @@
-api_key = "sk_live_abc123xyz789"
+api_key = "sk_live_FAKE_EXAMPLE_ONLY"
 username = "fabiano"
-SECRET_TOKEN = "ghp_1234567890abcdef"
-age = 44
+SECRET_TOKEN = "ghp_FAKE_EXAMPLE_ONLY"
+age = 20

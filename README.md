@@ -38,8 +38,8 @@ security-scanner-agent-QA/
 ├── qa_agent/             # The QA Agent source code
 ├── .qa/                  # QA Agent memory (baseline, history)
 ├── .github/              # CI/CD workflow for GitHub Actions
-├── .vscode/              # Local VS Code tasks└── README.md
-
+└── README.md
+```
 
 ## How detection works (summary)
 
@@ -72,25 +72,37 @@ current folder).
 Enter the folder path: .
 
 Starting scan: .
-[ALERT] Suspicious line: api_key = "sk_live_abc123xyz789"
-[ALERT] Suspicious line: SECRET_TOKEN = "ghp_1234567890abcdef"
+[ALERT] Suspicious line: api_key = "sk_live_FAKE_EXAMPLE_ONLY"
+[ALERT] Suspicious line: SECRET_TOKEN = "ghp_FAKE_EXAMPLE_ONLY"
 
 Scan complete.
 ```
 
-🤖 Automation
-This project is fully automated:
+The credentials in `insecure_example.py` and in this output are **fake**. They exist only so the scanner has something to find.
 
-Local Watch Mode: Run the VS Code task 
-QA Agent: Run Security Scanner Tests to execute the agent quickly during development.
+## Tests
 
-CI/CD Pipeline (GitHub Actions): Every push to the main branch triggers the workflow defined in .github/workflows/qa.yml. This ensures the code is always healthy and the QA Agent's history is continuously updated in the cloud.
+The tests use `pytest`:
+
+```bash
+pip install pytest
+pytest
+```
+
+## 🤖 Automation
+
+- **CI/CD (GitHub Actions):** every push to `main` runs the workflow in `.github/workflows/qa.yml`.
+- **QA Agent:** it runs the tests and keeps its history in `.qa/`, so the code is checked on every push and the history is updated in the cloud.
 
 ## Next steps
 
 - [ ] Support other file extensions (`.js`, `.env`, `.json`)
 - [ ] Report scan statistics (files scanned, total alerts)
 - [ ] Allow skipping specific folders (such as `__pycache__`, `.git`)
+
+## License
+
+MIT. See [LICENSE](LICENSE).
 
 ---
 
