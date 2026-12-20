@@ -86,7 +86,7 @@ The tests use `pytest`:
 
 ```bash
 pip install pytest
-pytest
+python -m pytest
 ```
 
 ## 🤖 Automation
